@@ -1,6 +1,6 @@
 <div align="center">
 
-# ADDY DE LA CRUZ
+# ADALBERT DE LA CRUZ
 
 **AI Builder · Product Thinker · Speaker · Educator**
 
