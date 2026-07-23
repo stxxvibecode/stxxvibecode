@@ -1,0 +1,148 @@
+@import "tailwindcss";
+
+@theme {
+  /* Adventure-map palette over a clean product UI */
+  --color-sand-50: #fdfaf3;
+  --color-sand-100: #f9f3e4;
+  --color-sand-200: #f1e6cc;
+  --color-sand-300: #e5d4ac;
+
+  --color-ink-900: #251f14;
+  --color-ink-700: #4a4232;
+  --color-ink-500: #7a7060;
+  --color-ink-300: #b0a897;
+
+  --color-teal-700: #0a5c64;
+  --color-teal-600: #0e7c86;
+  --color-teal-500: #14919b;
+  --color-teal-100: #d7eeef;
+
+  --color-deep-800: #0b4f6c;
+  --color-deep-900: #073649;
+
+  --color-coral-600: #d94f3b;
+  --color-coral-500: #f0644d;
+  --color-coral-100: #fde3dd;
+
+  --color-sunshine-500: #f2b705;
+  --color-sunshine-100: #fdf0cb;
+
+  --color-palm-600: #3c8144;
+  --color-palm-500: #4c9a54;
+  --color-palm-100: #ddefdf;
+
+  --color-orchid-500: #9b6bb3;
+  --color-orchid-100: #ecdff3;
+
+  --color-water-200: #cdeae7;
+  --color-water-300: #a8dbd6;
+
+  --font-display: var(--font-fraunces), "Georgia", serif;
+  --font-body: var(--font-nunito), system-ui, sans-serif;
+
+  --animate-float: float 5s ease-in-out infinite;
+  --animate-float-slow: float 8s ease-in-out infinite;
+  --animate-pop: pop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  --animate-rise: rise 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-drift: drift 14s ease-in-out infinite alternate;
+  --animate-shimmer: shimmer 2.4s linear infinite;
+
+  --shadow-card: 0 1px 2px rgb(37 31 20 / 0.06), 0 6px 20px -6px rgb(37 31 20 / 0.12);
+  --shadow-lifted: 0 2px 4px rgb(37 31 20 / 0.08), 0 14px 34px -10px rgb(37 31 20 / 0.22);
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes rise {
+  0% {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes drift {
+  0% {
+    transform: translateX(-12px);
+  }
+  100% {
+    transform: translateX(12px);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -400px 0;
+  }
+  100% {
+    background-position: 400px 0;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-sand-50);
+  color: var(--color-ink-900);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* Dashed "expedition route" line on the island map */
+.route-path {
+  stroke-dasharray: 4 9;
+  animation: route-march 40s linear infinite;
+}
+
+@keyframes route-march {
+  to {
+    stroke-dashoffset: -520;
+  }
+}
+
+.water-texture {
+  background-image: radial-gradient(
+      circle at 20% 30%,
+      rgb(255 255 255 / 0.25) 0 2px,
+      transparent 3px
+    ),
+    radial-gradient(circle at 70% 60%, rgb(255 255 255 / 0.2) 0 2px, transparent 3px);
+  background-size: 90px 90px, 130px 130px;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: white;
+  }
+}
